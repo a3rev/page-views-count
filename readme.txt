@@ -3,7 +3,7 @@ Contributors: a3rev, a3rev Software, nguyencongtuan
 Tags: wordpress page view, page view count , post views, post view count, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 2.9.2
+Stable tag: 2.9.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -101,6 +101,11 @@ The manual installation method involves down loading our plugin and uploading it
 
 
 == Changelog ==
+
+= 2.9.3 - 2026/12/18 =
+* This maintenance release tightens input and permission checks.
+* Hardening - Clean up the ID in the page view counter script's requests
+* Hardening - Check the settings form and permissions before the settings page runs its reset and endpoint check
 
 = 2.9.2 - 2026/06/29 =
 * This maintenance release applies security hardening and minor code tidy-ups.

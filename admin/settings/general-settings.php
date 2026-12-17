@@ -126,6 +126,7 @@ class Global_Panel extends FrameWork\Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function clean_on_deletion() {
 		if ( isset( $_POST['bt_save_settings'] ) && isset( $_POST['pvc_reset_all_individual'] ) ) {
+			check_admin_referer( 'save_settings_' . $this->plugin_name );
 			delete_option( 'pvc_reset_all_individual' );
 			\A3Rev\PageViewsCount\A3_PVC::pvc_reset_individual_items();
 		}
@@ -146,7 +147,8 @@ class Global_Panel extends FrameWork\Admin_UI
 	}
 
 	public function validate_pvc_endpoint() {
-		if ( isset( $_POST['bt_save_settings'] ) || isset( $_POST['bt_reset_settings'] ) ) {
+		if ( ( isset( $_POST['bt_save_settings'] ) || isset( $_POST['bt_reset_settings'] ) ) && current_user_can( 'manage_options' ) ) {
+			check_admin_referer( 'save_settings_' . $this->plugin_name );
 			\A3Rev\PageViewsCount\A3_PVC::validate_pvc_endpoint_rest_api_enable();
 		}
 	}
