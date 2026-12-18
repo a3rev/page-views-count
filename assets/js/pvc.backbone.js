@@ -113,7 +113,7 @@ jQuery( document ).ready( function( $ ) {
 		var pvc_ids = {};
 		$(".pvc_stats").each( function() {
 			post_id = String( $(this).data('element-id') );
-			post_id = 'admin_ajax' == pvc_vars.ajax_load_type ? encodeURIComponent( post_id ) : post_id.replace( /\W/g, '' );
+			if ( 'admin_ajax' == pvc_vars.ajax_load_type ) { post_id = encodeURIComponent( post_id ); } else if ( /\W/.test( post_id ) ) { return; }
 			update_status = $(this).hasClass('pvc_load_by_ajax_update');
 			pvc_ids[post_id] = { post_id: post_id, ask_update : update_status };
 		});
