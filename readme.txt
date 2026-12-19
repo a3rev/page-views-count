@@ -102,7 +102,7 @@ The manual installation method involves down loading our plugin and uploading it
 
 == Changelog ==
 
-= 2.9.3 - 2026/12/18 =
+= 2.9.3 - 2026/12/19 =
 * This maintenance release tightens input and permission checks.
 * Hardening - Clean up the ID in the page view counter script's requests
 * Hardening - Check the settings form and permissions before the settings page runs its reset and endpoint check
